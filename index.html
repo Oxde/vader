@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<title>Открытка</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; display: grid; place-content: center; padding: 1.25rem; background: #000; color: #fff; font: 1.125rem/1.4 "Libre Franklin", "Franklin Gothic Medium", Arial, sans-serif; }
+form { display: grid; gap: 1.25rem; width: min(86vw, 24rem); }
+label, #say { margin: 0; font-size: 1.6rem; line-height: 1.3; color: #6fc7de; }
+input { width: 100%; padding: .85rem 1rem; border: 2px solid #ffe81f; border-radius: 0; background: #000; color: #fff; font: inherit; }
+button { padding: .95rem 1.5rem; border: 0; border-radius: 0; background: #ffe81f; color: #000; font: inherit; font-weight: 700; cursor: pointer; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+#bad { margin: 0; color: #ff8a7a; }
+[hidden] { display: none; }
+</style>
+</head>
+<body>
+<p id="say" role="status">Готовим корабль…</p>
+<form id="form" hidden>
+  <label for="pass">Назови пароль, командир</label>
+  <input id="pass" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+  <button>Войти</button>
+  <p id="bad" role="alert" hidden></p>
+</form>
+<script>
+(() => {
+  const LOCK = {"salt":"YvYB3Ail+l3nSATeZKaGKA==","rounds":600000,"book":"n4pp23CEFPZmmws7MEnzDmUd20qwZhAcrlFJV1RQNDFiaOD2DVxQ7VV98BdrWCnrdelmDraMfWGWPq9YwrXs3gIRuXht9KjGWf9xJ0OMQ598db7MPmbYXoyVbsNZzJ0Xg/0QUK+hY40F7TNyXz1xktNy3ZXdMPHD1q6ysTONJacphDvSr6FtISf3cxXifWNseUK6MhnZYKNa+mFmUZsbpa1iRPfQ7Vv7SDw2Fu2Zk+Kn58eXoMIWMVMB8ja/wZ5z1oPNvaocJFilQXuuciZO8VvgJI4GQcSVF/g6rYO9nc4eIqF3U+A4Ei2rxSL4kOvhH+X13zVqpGF+0MfkdrnuTdLlITxDNLtqfmZTzm5Yo870feYS0EMPiFYqQIX1o4lEW/Zve88gKq97yI0Akd2Og2yMOgdXdpBaH12vmR/dTqzzz/9FS7U3NYge3j5+q6zCmY5l/577p87yjhz4xXL3oqgIRYzru+0txhkBfd4m5VPPjyZpHlKdJu8GarSUV1KdKJaehprupfqtQkluI8/Tu66gcWrI2beWG7WoU3zAQ9OFfjqLXOGDHi6U6cvgyDazfrCu13woy69/sp4F7y52G37BGPCQKTTcYPyr7+R69YTQJ5XqZkMeaMMVO9NkUVpkLjC4jIPve4ZqZAT9Nf8Tdn34IJ70l0vM0JKQPpyfOVkafFTxQNj1Sfa1B1VErRodtvtQHACVkttTY2C5VrSi95g1QQgsXmK6TJLYuOQDhcQ1FpaU314bgmw4KGiU2iGkLiDFLXCTSRuKEiM+4s6FXT1+0ihjzHQVFLXALFjHoKJ9FY5HQ3zp2QM1sorrT4RI+EnXmUT+gIwgYaQ+UHqNksCCUUZRah3ubLGqj4cyN6UffE39Nr/ElKuOWqP0qCiEXOFiLyAEwxX6WwfwnR0qHFEGUGvPYKC/uS496HQTbVWI50BbWiOrsKMtw/ww2u8BxuGAYqg7U7NRpRT6ff0vZF/jQoBNYsb4aU6MTDNfr1bjh6qATYmqR1ZGMvFCQ2RxopT6q5VWuCV2UgqII/uef8XJHIaP8y+H0eNG0kjeKIhsSUCXm0souDISfAPKJeR8kjC8xsyYwRXqtHUQakO30byrBiJUObJXldOQ0R/qGhiFXvB2UdpTCPuxnnt06X5cdxZvfnZUzqLokkR4i44BhNlpIetkG/UsqXeuny83ybKWEe5TU7EGKmO/U2jskPKx1B2IwxBoh95qxz8yiCuk37W07p0ljXRq1ch/9+2ZQMzLd6MYcCfu4AMaEZB9cOwjw0yc5Yte1bx7j7fm9y2ebNZ0v2pkTsolODXd/ezWo2yBkC99PyAsmkCOP/Vb1un9r8zwH/Al8BhU+Z1VWk9L2eXAij27jcdwHR/hphrMqg7R7NJ+tnvMLmBp2qznJ0BLBX7hR9LcyM+H2Pb6UkRGtxI4Whpeqh8y2yi8hmol4Jjog9NMyicl7+75z1zmT9DPWVsIcksX3ZuiOE5Hf+k2GlsAclvu4i2LbAHA+E76UC//xkUpnrDQn3GcLcIJ9fnug1cWZYocnQ3HIHhQcI/qvbo6Jl6/8iAAvNbiIeN3BEiKhJh3G5k4VL8qUg7G/HugYfK0nmxw5CUlAPg8eiqBrNV/Xrwh2SyjN1FhMMTv0sX7XjcBupUW44Vbvh9hQu9A37u1Vsu3u5nFN5WqkxSoawQq8/jXUWGh+YVZJ6xigjhGQcyUjuWDvytK457tkakdnZE9DsukjPCLclFt5xsSIFdAbPY/3v52XoG/vsbMK2AksB8gieX6FkiHtNvQSnTtU77l6bAJnUTRBHE/ZO/S1rJihmKfZsWIjbLjST0Gm3sdhW+g9/WdkTo="};
+  const $ = (id) => document.getElementById(id);
+  const bytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+  let key;
+
+  async function makeKey(pass) {
+    const raw = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass.trim().toLowerCase()), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: bytes(LOCK.salt), iterations: LOCK.rounds }, raw, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  }
+  const open = (buf) => crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.subarray(0, 12) }, key, buf.subarray(12));
+
+  async function download(name, tries = 4) {
+    for (let n = 1; ; n++) {
+      try {
+        const res = await fetch(`d/${name}`);
+        if (!res.ok) throw new Error(`d/${name}: ответ ${res.status}`);
+        return new Uint8Array(await res.arrayBuffer());
+      } catch (e) {
+        console.error(`Попытка ${n} из ${tries}:`, e);
+        if (n === tries) throw e;
+        await new Promise((r) => setTimeout(r, 1000 * n));
+      }
+    }
+  }
+
+  async function enter(pass) {
+    key = await makeKey(pass);
+    const book = JSON.parse(new TextDecoder().decode(await open(bytes(LOCK.book))));
+    localStorage.setItem("pass", pass);
+    $("form").hidden = true;
+    $("say").hidden = false;
+
+    const ready = {}, coming = {};
+    const load = (path) => coming[path] ??= (async () => {
+      const f = book.files[path];
+      if (!f) throw new Error(`Нет файла ${path}`);
+      return ready[path] = URL.createObjectURL(new Blob([await open(await download(f.name))], { type: f.type }));
+    })();
+    window.Vault = (path) => ready[path] || load(path);
+
+    const page = new TextDecoder().decode(await open(await download(book.page)));
+    await Promise.all(book.first.map(load));
+    document.open();
+    document.write(page);
+    document.close();
+  }
+
+  function ask(text) {
+    $("say").hidden = true;
+    $("form").hidden = false;
+    $("bad").hidden = !text;
+    $("bad").textContent = text || "";
+    $("pass").focus();
+  }
+  async function attempt(pass, wrong) {
+    try { await enter(pass); }
+    catch (e) {
+      if (e.name === "OperationError") { localStorage.removeItem("pass"); ask(wrong); return; }
+      ask("Не получилось загрузить открытку. Проверь интернет и попробуй ещё раз.");
+      throw e;
+    }
+  }
+  $("form").addEventListener("submit", (e) => { e.preventDefault(); $("bad").hidden = true; attempt($("pass").value, "Пароль не подошёл. Попробуй ещё раз."); });
+
+  const linked = location.hash.startsWith("#p=") ? decodeURIComponent(location.hash.slice(3)) : null;
+  if (linked) history.replaceState(null, "", location.pathname + location.search);
+  const known = linked || localStorage.getItem("pass");
+  if (known) attempt(known, linked ? "Пароль в ссылке не подошёл. Введи его вручную." : ""); else ask();
+})();
+</script>
+</body>
+</html>
